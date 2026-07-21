@@ -1,0 +1,30 @@
+<section id="education" #eduSection class="education">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-number">05.</span>
+      <h2 class="section-title">Formation</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="edu-grid">
+      <div *ngFor="let edu of portfolio.education; let i = index" class="edu-card" [style.animation-delay]="i * 0.12 + 's'">
+        <div class="edu-year">
+          <span>{{ edu.year || edu.period }}</span>
+        </div>
+        <div class="edu-content">
+          <div class="edu-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="edu-details">
+            <h3>{{ edu.degree }}</h3>
+            <p class="school">{{ edu.school }}</p>
+            <p *ngIf="edu.specialization" class="spec">{{ edu.specialization }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

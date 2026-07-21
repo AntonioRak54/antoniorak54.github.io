@@ -1,0 +1,38 @@
+<section id="projects" #projSection class="projects">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-number">04.</span>
+      <h2 class="section-title">Projets</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projects-grid">
+      <div
+        *ngFor="let proj of portfolio.portfolioProjects; let i = index"
+        class="project-card"
+        [style.--card-color]="getColor(proj.category)"
+        [style.animation-delay]="i * 0.1 + 's'"
+        (mouseenter)="hoveredIndex = i"
+        (mouseleave)="hoveredIndex = null">
+
+        <div class="card-glow"></div>
+
+        <div class="card-category">
+          <span class="category-dot" [style.background]="getColor(proj.category)"></span>
+          {{ proj.category }}
+        </div>
+
+        <h3 class="card-title">{{ proj.title }}</h3>
+
+        <div class="card-stack">
+          <span *ngFor="let tech of proj.stack" class="stack-chip">{{ tech }}</span>
+        </div>
+
+        <div class="card-action">
+          <span>Voir le projet</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

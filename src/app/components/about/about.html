@@ -1,0 +1,70 @@
+<section id="about" #aboutSection class="about">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-number">01.</span>
+      <h2 class="section-title">À propos</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="description">{{ portfolio.about.short_description }}</p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Années d'étude</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">Projets réalisés</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Stages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-details">
+        <div class="detail-card">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Identité</h3>
+            <p>{{ portfolio.personal.full_name }}</p>
+            <p class="detail-sub">{{ portfolio.personal.age }} ans · {{ portfolio.personal.nationality }}</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Langues</h3>
+            <div class="languages">
+              <div *ngFor="let lang of portfolio.languages" class="lang-item">
+                <span class="lang-name">{{ lang.language }}</span>
+                <span class="lang-level">{{ lang.level }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Soft Skills</h3>
+            <div class="soft-skills">
+              <span *ngFor="let skill of portfolio.softSkills" class="skill-tag">{{ skill }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

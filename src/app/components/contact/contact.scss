@@ -1,0 +1,168 @@
+.contact {
+  padding: 6rem 2rem;
+}
+
+.section-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+
+  .section-number {
+    color: #2563eb;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    color: #e2e8f0;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.3), transparent);
+  }
+}
+
+.contact-content {
+  text-align: center;
+}
+
+.contact-text {
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+
+  .visible & {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  h3 {
+    color: #e2e8f0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+  }
+
+  p {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1rem;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(20px);
+
+  .visible & {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  &:hover {
+    border-color: rgba(37, 99, 235, 0.25);
+    background: #253349;
+    transform: translateY(-5px);
+
+    .contact-icon {
+      background: rgba(37, 99, 235, 0.25);
+      transform: scale(1.1);
+    }
+  }
+
+  .contact-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 14px;
+    color: #2563eb;
+    transition: all 0.3s ease;
+
+    &.phone {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    &.github {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+
+    &.linkedin {
+      background: rgba(0, 119, 181, 0.1);
+      color: #0077b5;
+    }
+
+    &.facebook {
+      background: rgba(24, 119, 242, 0.1);
+      color: #1877f2;
+    }
+  }
+
+  .contact-label {
+    color: #64748b;
+    font-size: 0.8rem;
+  }
+
+  .contact-value {
+    color: #e2e8f0;
+    font-size: 0.8rem;
+    text-align: center;
+    word-break: break-all;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
